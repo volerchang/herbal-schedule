@@ -175,10 +175,10 @@ footer{margin-top:24px;color:var(--muted);font-size:12px;display:flex;justify-co
 </div>
 
 <script>
-const PRODUCTS=["酸棗眠雲","酸棗眠雲 第2批","寬心順氣","寬心順氣 第2批","荷風拂透","荷風拂透 第2批","清神元氣","清神元氣 第2批","耆參元氣","耆參元氣 第2批","茯棗日安"];
+const PRODUCTS=["酸棗眠雲","酸棗眠雲 第2批","寬心順氣","寬心順氣 第2批","荷風拂透","荷風拂透 第2批","清神元氣","清神元氣 第2批","耆參元氣","耆參元氣 第2批","茯棗日安","蘇薑暖冬","蘇耆和敏"];
 const BASE=p=>p.split(" ")[0];
 const BATCHDEF=p=>{const m=p.match(/第(\d+)批/);return m?`第${m[1]}批`:"第1批"};
-const EMOJI={"酸棗眠雲":"🌿","寬心順氣":"🌼","荷風拂透":"🪷","清神元氣":"🍃","耆參元氣":"🌱","茯棗日安":"🌤️"};
+const EMOJI={"酸棗眠雲":"🌿","寬心順氣":"🌼","荷風拂透":"🪷","清神元氣":"🍃","耆參元氣":"🌱","茯棗日安":"🌤️","蘇薑暖冬":"🫚","蘇耆和敏":"👃"};
 const TASKS=[
  {ph:"1. 藥材備料",it:"訂購中藥材、到貨驗收、入庫",unit:"藥品管理組",d:3,p:1},
  {ph:"2. 藥材加工",it:"各品項單味藥材粗碎",unit:"吉翔/宏翔",d:5,p:2},
@@ -267,6 +267,9 @@ try{S=JSON.parse(localStorage.getItem(KEY))||initial()}catch(e){S=initial()}
     if(P.rows.length===defs.length-1){const at=defs.length-2;P.rows.splice(at,0,{days:"",unit:"",as:"",ae:"",st:P.start?"未開始":"",note:""});}});
 }catch(e){}})();
 const PATCHES=[
+  {id:"2026-12-03-new-products-qty",fn:S=>{[["蘇薑暖冬",5000],["蘇耆和敏",10000]].forEach(([p,q])=>{const P=S.prod[p];if(P&&(P.qty===undefined||P.qty===null||P.qty===""))P.qty=q;});}},
+  {id:"2026-12-03-qs2-qh2-dates",fn:S=>{const Q=S.prod["清神元氣 第2批"];if(Q&&Q.rows.length>=5){const a=Q.rows[2];if(!a.ae)a.ae="2026-11-25";a.st="完成";const m=Q.rows[3];if(!m.as)m.as="2026-11-26";if(!m.ae)m.ae="2026-11-26";m.st="完成";const t=Q.rows[4];if(!t.as)t.as="2026-11-26";if(!t.ae)t.st="進行中";}
+    const J=S.prod["耆參元氣 第2批"];if(J&&J.rows[2]){const r=J.rows[2];if(!r.ae)r.ae="2026-12-02";r.st="完成";}}},
   {id:"2026-12-02-kx2-hf2-prep-done",fn:S=>{["寬心順氣 第2批","荷風拂透 第2批"].forEach(p=>{const P=S.prod[p];if(!P||!P.rows[0])return;const r=P.rows[0];if(!r.as)r.as="2026-11-26";if(!r.ae)r.ae="2026-12-02";r.st="完成";});}},
   {id:"2026-12-02-qs2-hx-ongoing",fn:S=>{const P=S.prod["清神元氣 第2批"];if(!P||!P.rows[2])return;const r=P.rows[2];if(!r.ae)r.st="進行中";}},
   {id:"2026-12-02-zz2-lot-kx2-sticker",fn:S=>{const Z=S.prod["酸棗眠雲 第2批"];if(Z&&!Z.lot)Z.lot="140101261126";const P=S.prod["寬心順氣 第2批"];if(!P)return;const i=ROWDEF("寬心順氣 第2批").findIndex(rd=>rd.k===4);const r=P.rows[i];if(!r)return;if(!r.unit)r.unit="健豪";if(!r.note)r.note="1000張";}},
