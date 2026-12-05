@@ -192,7 +192,7 @@ const PHASES=[
  {n:4,t:"茶包製作完成",ic:"bag"},{n:5,t:"貼紙印刷完成",ic:"tag"},{n:6,t:"包裝完成",ic:"box"}];
 const PLAST=[1,2,3,4,5,6].map(n=>TASKS.reduce((a,t,i)=>t.p===n?i:a,-1));
 const PACK=5;  // TASKS 索引：6 茶包包裝
-const SPLIT={"寬心順氣 第2批":{1:["吉翔","宏翔"]},"荷風拂透 第2批":{1:["吉翔","宏翔"]},"寬心順氣":{1:["吉翔","宏翔"],4:[{unit:"健豪",tag:"第一次"},{unit:"健豪",tag:"第二次"}],5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"},{unit:"中藥局",tag:"第四次"},{unit:"中藥局",tag:"第五次"}]},"荷風拂透":{1:["吉翔","宏翔"],5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"},{unit:"中藥局",tag:"第四次"},{unit:"中藥局",tag:"第五次"},{unit:"中藥局",tag:"第六次"}]},"耆參元氣":{1:["吉翔","宏翔"],5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"}]},"耆參元氣 第2批":{1:["吉翔","宏翔"]},"清神元氣 第2批":{1:["吉翔","宏翔"]},"茯棗日安":{1:["吉翔","宏翔"]},"酸棗眠雲 第2批":{1:["吉翔","中藥局"]},"酸棗眠雲":{5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"},{unit:"中藥局",tag:"第四次"}]}};
+const SPLIT={"寬心順氣 第2批":{1:["吉翔","宏翔"]},"荷風拂透 第2批":{1:["吉翔","宏翔"]},"寬心順氣":{1:["吉翔","宏翔"],4:[{unit:"健豪",tag:"第一次"},{unit:"健豪",tag:"第二次"}],5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"},{unit:"中藥局",tag:"第四次"},{unit:"中藥局",tag:"第五次"}]},"荷風拂透":{1:["吉翔","宏翔"],5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"},{unit:"中藥局",tag:"第四次"},{unit:"中藥局",tag:"第五次"},{unit:"中藥局",tag:"第六次"},{unit:"中藥局",tag:"第七次"}]},"耆參元氣":{1:["吉翔","宏翔"],5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"}]},"耆參元氣 第2批":{1:["吉翔","宏翔"]},"清神元氣 第2批":{1:["吉翔","宏翔"]},"茯棗日安":{1:["吉翔","宏翔"]},"酸棗眠雲 第2批":{1:["吉翔","中藥局"]},"酸棗眠雲":{5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"},{unit:"中藥局",tag:"第四次"}]}};
 const ITEMOVR={"清神元氣":{3:"裸包製作"}};
 const SKIP={"酸棗眠雲 第2批":[4]};  // 該批不需執行的作業（第2批貼紙沿用第1批）
 const ROWDEF=p=>{const out=[];TASKS.forEach((t,k)=>{if((SKIP[p]||[]).includes(k))return;const vs=(SPLIT[p]||SPLIT[BASE(p)]||{})[k];
@@ -260,7 +260,7 @@ try{S=JSON.parse(localStorage.getItem(KEY))||initial()}catch(e){S=initial()}
   if(S.std&&S.std.length===TASKS.length-1){S.std=[...S.std.slice(0,4),3,S.std[4]];}
   if(S.prod&&S.prod["蘇薑暖冬"]){S.prod["紫薑暖冬"]=S.prod["蘇薑暖冬"];delete S.prod["蘇薑暖冬"];save();}  // 產品改名
   {const nr=u=>({days:"",unit:u,as:"",ae:"",st:"未開始",note:""});
-   const H=S.prod["荷風拂透"];if(H&&H.rows&&H.rows.length===8)H.rows.push(nr("中藥局"),nr("中藥局"));if(H&&H.rows&&H.rows.length===10)H.rows.push(nr("中藥局"));if(H&&H.rows&&H.rows.length===11)H.rows.push(nr("中藥局"));
+   const H=S.prod["荷風拂透"];if(H&&H.rows&&H.rows.length===8)H.rows.push(nr("中藥局"),nr("中藥局"));if(H&&H.rows&&H.rows.length===10)H.rows.push(nr("中藥局"));if(H&&H.rows&&H.rows.length===11)H.rows.push(nr("中藥局"));if(H&&H.rows&&H.rows.length===12)H.rows.push(nr("中藥局"));
    const K=S.prod["寬心順氣"];if(K&&K.rows&&K.rows.length===9)K.rows.push(nr("中藥局"),nr("中藥局"));
    const Z=S.prod["酸棗眠雲"];if(Z&&Z.rows&&Z.rows.length===6)Z.rows.push(nr("中藥局"));if(Z&&Z.rows&&Z.rows.length===7)Z.rows.push(nr("中藥局"));if(Z&&Z.rows&&Z.rows.length===8)Z.rows.push(nr("中藥局"));
    const Q1=S.prod["耆參元氣"];if(Q1&&Q1.rows&&Q1.rows.length===7)Q1.rows.push(nr("中藥局"));
@@ -269,6 +269,16 @@ try{S=JSON.parse(localStorage.getItem(KEY))||initial()}catch(e){S=initial()}
     if(P.rows.length===defs.length-1){const at=defs.length-2;P.rows.splice(at,0,{days:"",unit:"",as:"",ae:"",st:P.start?"未開始":"",note:""});}});
 }catch(e){}})();
 const PATCHES=[
+  {id:"2026-12-05-kx2-mix-start",fn:S=>{const P=S.prod["寬心順氣 第2批"];if(!P||!P.rows[3])return;const r=P.rows[3];if(!r.as)r.as="2026-12-04";if(!r.ae)r.st="進行中";}},
+  {id:"2026-12-04-desiccant-2nd-vendor",fn:S=>{(S.supplies||[]).forEach(x=>{if(x.it==="5克乾燥劑"&&x.d==="2026-12-07"&&(!x.note||x.note==="第二批購入"))x.note="第二批購入，廠商：源品";});}},
+  {id:"2026-12-04-desiccant-2nd",fn:S=>{S.supplies=S.supplies||[];if(!S.supplies.some(x=>x.it==="5克乾燥劑"&&x.d==="2026-12-07"))S.supplies.push({d:"2026-12-07",it:"5克乾燥劑",q:2000,unit:"個",note:"第二批購入，廠商：源品"});}},
+  {id:"2026-12-04-alu-zip",fn:S=>{S.supplies=S.supplies||[];if(!S.supplies.some(x=>x.it==="白色開窗鋁夾鏈袋"&&x.d==="2026-12-07"))S.supplies.push({d:"2026-12-07",it:"白色開窗鋁夾鏈袋",q:500,unit:"個",note:"首次購入"});}},
+  {id:"2026-12-04-hf-pack7",fn:S=>{const H=S.prod["荷風拂透"];if(!H||H.rows.length!==13)return;const r=H.rows[12];if(!r.as)r.as="2026-12-04";if(!r.ae)r.ae="2026-12-04";if(r.bags===undefined||r.bags==="")r.bags=100;r.unit=r.unit||"中藥局";r.st="完成";}},
+  {id:"2026-12-04-zz2-pack",fn:S=>{const Z=S.prod["酸棗眠雲 第2批"];if(!Z)return;const i=ROWDEF("酸棗眠雲 第2批").findIndex(rd=>rd.k===PACK);const r=Z.rows[i];if(!r)return;if(!r.as)r.as="2026-12-04";if(!r.ae)r.ae="2026-12-04";if(r.bags===undefined||r.bags==="")r.bags=100;r.st="完成";}},
+  {id:"2026-12-04-kraft4-2nd-vendor-fz-mix",fn:S=>{(S.supplies||[]).forEach(x=>{if(x.it==="四兩開窗牛皮袋"&&x.d==="2026-12-07"&&(!x.note||x.note==="第二批購入"))x.note="第二批購入，廠商：源品";});
+    const F=S.prod["茯棗日安"];if(F&&F.rows[3]){const r=F.rows[3];if(!r.as)r.as="2026-12-07";if(!r.ae)r.ae="2026-12-07";}}},
+  {id:"2026-12-04-kraft4-2nd",fn:S=>{S.supplies=S.supplies||[];if(!S.supplies.some(x=>x.it==="四兩開窗牛皮袋"&&x.d==="2026-12-07"))S.supplies.push({d:"2026-12-07",it:"四兩開窗牛皮袋",q:700,unit:"個",note:"第二批購入，廠商：源品"});}},
+  {id:"2026-12-04-qs2-sticker-note",fn:S=>{const P=S.prod["耆參元氣 第2批"];if(!P||!P.rows[5])return;if(!P.rows[5].note)P.rows[5].note="1000張";}},
   {id:"2026-12-04-suqi-qty5000",fn:S=>{const P=S.prod["蘇耆和敏"];if(P)P.qty=5000;}},
   {id:"2026-12-03-kx-pack5",fn:S=>{const K=S.prod["寬心順氣"];if(!K||K.rows.length!==12)return;const r=K.rows[11];if(!r.as)r.as="2026-12-03";if(!r.ae)r.ae="2026-12-03";if(r.bags===undefined||r.bags==="")r.bags=175;r.unit=r.unit||"中藥局";r.st="完成";}},
   {id:"2026-12-03-grind-updates",fn:S=>{const g=(p,i)=>S.prod[p]&&S.prod[p].rows[i];
@@ -292,7 +302,7 @@ const PATCHES=[
   {id:"2026-12-02-kx2-hf2-hongxiang",fn:S=>{[["寬心順氣 第2批","紫蘇葉、山藥、佛手"],["荷風拂透 第2批","薏仁、荷葉、玉米鬚"]].forEach(([p,n])=>{const P=S.prod[p];if(!P||P.rows.length!==7)return;const r=P.rows[2];if(!r.as)r.as="2026-12-02";if(!r.note)r.note=n;if(!r.ae&&(!r.st||r.st==="未開始"))r.st="進行中";});}},
   {id:"2026-12-02-sticker-1130",fn:S=>{["荷風拂透 第2批","寬心順氣 第2批","耆參元氣 第2批","茯棗日安"].forEach(p=>{const P=S.prod[p];if(!P)return;const i=ROWDEF(p).findIndex(rd=>rd.k===4);const r=P.rows[i];if(!r)return;if(!r.as)r.as="2026-11-30";if(!r.ae&&(!r.st||r.st==="未開始"))r.st="進行中";});}},
   {id:"2026-12-02-kx-pack4",fn:S=>{const K=S.prod["寬心順氣"];if(!K||K.rows.length<11)return;const r=K.rows[10];if(!r.as)r.as="2026-12-01";if(!r.ae)r.ae="2026-12-01";if(r.bags===undefined||r.bags==="")r.bags=217;r.unit=r.unit||"中藥局";r.st="完成";}},
-  {id:"2026-12-02-hf-pack6",fn:S=>{const H=S.prod["荷風拂透"];if(!H||H.rows.length!==12)return;const r=H.rows[11];if(!r.as)r.as="2026-11-26";if(!r.ae)r.ae="2026-11-26";if(r.bags===undefined||r.bags==="")r.bags=125;r.unit=r.unit||"中藥局";r.st="完成";}},
+  {id:"2026-12-02-hf-pack6",fn:S=>{const H=S.prod["荷風拂透"];if(!H||H.rows.length<12)return;const r=H.rows[11];if(!r.as)r.as="2026-11-26";if(!r.ae)r.ae="2026-11-26";if(r.bags===undefined||r.bags==="")r.bags=125;r.unit=r.unit||"中藥局";r.st="完成";}},
   {id:"2026-11-26-qishen-lot-zz2-note",fn:S=>{const J=S.prod["耆參元氣"];if(J&&!J.lot)J.lot="100101261125";const Z=S.prod["酸棗眠雲 第2批"];if(!Z)return;const i=ROWDEF("酸棗眠雲 第2批").findIndex(rd=>rd.k===3);const r=Z.rows[i];if(r&&!r.note)r.note="照射日期2026/11/25";}},
   {id:"2026-11-26-kx2-hf2-qty",fn:S=>{[["寬心順氣 第2批",10000],["荷風拂透 第2批",8000]].forEach(([p,q])=>{const P=S.prod[p];if(P&&(P.qty===undefined||P.qty===null||P.qty===""))P.qty=q;});}},
   {id:"2026-11-26-kx2-hf2-start",fn:S=>{["寬心順氣 第2批","荷風拂透 第2批"].forEach(p=>{const P=S.prod[p];if(!P)return;if(!P.start){P.start="2026-11-26";P.rows.forEach(r=>{if(!r.st)r.st="未開始";});}const r=P.rows[0];if(r&&!r.as){r.as="2026-11-26";if(!r.ae)r.st="進行中";}});}},
@@ -538,17 +548,18 @@ function vSupplies(){
   const ruleOf=it=>/六兩/.test(it||"")?(p=>BASE(p)!=="清神元氣"):/四兩/.test(it||"")?(p=>BASE(p)==="清神元氣"):/乾燥劑/.test(it||"")?(p=>true):null;
   const usedOf=it=>{const f=ruleOf(it);return f?PRODUCTS.filter(f).reduce((a,p)=>a+(bagsOf(p)||0),0):null};
   const blk=g=>{const ix=g.ix.slice().sort((a,b)=>(L[a].d||"9999").localeCompare(L[b].d||"9999"));
-    const tot=ix.reduce((a,i)=>a+(+L[i].q||0),0);
+    const today=fmt(new Date());const due=i=>L[i].d&&L[i].d>today;  // 購入日期在未來＝待到貨
+    const all=ix.reduce((a,i)=>a+(+L[i].q||0),0),pend=ix.reduce((a,i)=>a+(due(i)?(+L[i].q||0):0),0),tot=all-pend;
     return `<div style="margin-bottom:18px"><div style="display:flex;align-items:center;gap:10px;margin:4px 0 8px">
       <b style="color:var(--deep,#24452c)">品項</b><input data-spg="${esc(g.it)}" value="${esc(g.it)}" placeholder="輸入品項名稱" style="min-width:200px;font-weight:700">
-      <span class="muted">累計購入</span><b>${tot.toLocaleString()}</b>
+      <span class="muted">已到貨</span><b>${tot.toLocaleString()}</b>${pend?`<span class="muted">待到貨</span><b style="color:#b5832f">${pend.toLocaleString()}</b>`:""}
       ${usedOf(g.it)===null?"":`<span class="muted">已使用</span><b>${usedOf(g.it).toLocaleString()}</b>
       <span class="muted">剩餘</span><b style="font-size:1.15em;color:${tot-usedOf(g.it)<0?"#b33":"#1f6b3a"}">${(tot-usedOf(g.it)).toLocaleString()}</b>`}</div>
     ${usedOf(g.it)===null?"":`<p class="muted" style="margin:0 0 6px;font-size:.85em">已使用＝${/六兩/.test(g.it)?"清神元氣以外各產品「已包裝袋數」合計（1 袋用 1 個）":/四兩/.test(g.it)?"清神元氣「已包裝袋數」合計（1 袋用 1 個）":"六兩袋＋四兩袋已使用量合計（所有產品已包裝袋數，1 袋用 1 個）"}</p>`}
     <div class="scroll"><table class="std">
     <tr><th>購入日期</th><th class="c">數量</th><th>單位</th><th>備註</th><th class="c noprint"></th></tr>
-    ${ix.map(i=>{const x=L[i];return`<tr><td><input type="date" data-sp="${i}" data-sk="d" value="${x.d||""}"></td><td class="c"><input type="number" min="0" data-sp="${i}" data-sk="q" value="${x.q??""}" style="width:90px"></td><td><input data-sp="${i}" data-sk="unit" value="${esc(x.unit||"")}" style="width:50px"></td><td><input data-sp="${i}" data-sk="note" value="${esc(x.note||"")}" style="width:100%"></td><td class="c noprint"><button class="btn" data-spdel="${i}">刪除</button></td></tr>`}).join("")}
-    <tr class="tot"><td>小計</td><td class="c">${tot.toLocaleString()}</td><td>${esc((L[ix[0]]||{}).unit||"")}</td><td></td><td class="noprint"></td></tr>
+    ${ix.map(i=>{const x=L[i];return`<tr><td style="white-space:nowrap"><input type="date" data-sp="${i}" data-sk="d" value="${x.d||""}">${due(i)?' <span style="background:#b5832f;color:#fff;border-radius:4px;padding:1px 6px;font-size:.8em">待到貨</span>':""}</td><td class="c"><input type="number" min="0" data-sp="${i}" data-sk="q" value="${x.q??""}" style="width:90px"></td><td><input data-sp="${i}" data-sk="unit" value="${esc(x.unit||"")}" style="width:50px"></td><td><input data-sp="${i}" data-sk="note" value="${esc(x.note||"")}" style="width:100%"></td><td class="c noprint"><button class="btn" data-spdel="${i}">刪除</button></td></tr>`}).join("")}
+    <tr class="tot"><td>小計${pend?"（含待到貨）":""}</td><td class="c">${all.toLocaleString()}</td><td>${esc((L[ix[0]]||{}).unit||"")}</td><td></td><td class="noprint"></td></tr>
     </table></div><p class="noprint" style="margin:6px 0 0"><button class="btn" data-spadd="${esc(g.it)}">＋ 新增一筆${g.it?`（${esc(g.it)}）`:""}</button></p></div>`};
   const items=groups.map(g=>g.it).filter(Boolean);
   return `<section class="card dark">${hdr("cube","耗材用品購買紀錄")}
