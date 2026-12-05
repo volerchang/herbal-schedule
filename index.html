@@ -269,6 +269,7 @@ try{S=JSON.parse(localStorage.getItem(KEY))||initial()}catch(e){S=initial()}
     if(P.rows.length===defs.length-1){const at=defs.length-2;P.rows.splice(at,0,{days:"",unit:"",as:"",ae:"",st:P.start?"未開始":"",note:""});}});
 }catch(e){}})();
 const PATCHES=[
+  {id:"2026-12-05-ret-from-cost",fn:S=>{[["酸棗眠雲",10156],["酸棗眠雲 第2批",10046],["寬心順氣",9998],["荷風拂透",8000],["清神元氣",2018]].forEach(([p,v])=>{const P=S.prod[p];if(P&&(P.ret===undefined||P.ret===null||P.ret===""))P.ret=v;});}},
   {id:"2026-12-05-suqi-qty10000",fn:S=>{const P=S.prod["蘇耆和敏"];if(P)P.qty=10000;}},
   {id:"2026-12-05-zz2-bags125",fn:S=>{const Z=S.prod["酸棗眠雲 第2批"];if(!Z)return;const i=ROWDEF("酸棗眠雲 第2批").findIndex(rd=>rd.k===PACK);const r=Z.rows[i];if(r&&(r.bags===100||r.bags===""||r.bags===undefined))r.bags=125;}},
   {id:"2026-12-05-kx2-mix-start",fn:S=>{const P=S.prod["寬心順氣 第2批"];if(!P||!P.rows[3])return;const r=P.rows[3];if(!r.as)r.as="2026-12-04";if(!r.ae)r.st="進行中";}},
@@ -469,7 +470,7 @@ function vOverview(){
 function bagsOf(p){let n=null;ROWDEF(p).forEach((rd,i)=>{const r=S.prod[p].rows[i];if(rd.k===PACK&&r&&r.bags!==""&&r.bags!=null&&!isNaN(+r.bags))n=(n||0)+(+r.bags)});return n}
 function progTable(list,edit){
   return `<div class="scroll"><table class="prog${edit?" edit":""}">
-    <tr><th>產品</th><th class="c">批次</th><th class="c">批號</th><th class="c">數量（包）</th><th class="c">已包裝袋數</th><th class="c">Start</th>
+    <tr><th>產品</th><th class="c">批次</th><th class="c">批號</th><th class="c">數量（包）</th><th class="c">實際回包（包）</th><th class="c">已包裝袋數</th><th class="c">Start</th>
       ${PHASES.map((ph,k)=>`<th class="c chev ph${ph.n} ${k===0?"first":""}"><span class="hi">${I[ph.ic]}<span class="num">${ph.n}</span>${ph.t}</span></th>`).join("")}
       <th class="c chev ph7">已完成</th><th class="c">狀態</th></tr>
     ${list.map(p=>{const pl=plan(p);const s=prodStatus(p);
@@ -481,8 +482,9 @@ function progTable(list,edit){
       const batch=edit?`<td class="c"><input data-batch="${p}" value="${esc(bv)}" style="width:56px;padding:4px 3px;text-align:center"></td>`:`<td class="c" style="white-space:nowrap">${esc(bv)||"—"}</td>`;
       const lv=S.prod[p].lot||"";
       const lotc=edit?`<td class="c"><input data-lot="${p}" value="${esc(lv)}" inputmode="numeric" placeholder="批號" style="width:118px;padding:4px 5px;text-align:center;font-variant-numeric:tabular-nums"></td>`:`<td class="c lot">${esc(lv)||"—"}</td>`;
-      const bg=bagsOf(p);
-      return `<tr>${name}${batch}${lotc}${qty}<td class="c"><b>${bg===null?"—":bg.toLocaleString("en-US")+" 袋"}</b></td>${start}
+      const bg=bagsOf(p),rv=S.prod[p].ret;
+      const ret=edit?`<td class="c"><input type="number" min="0" data-ret="${p}" value="${rv??""}" placeholder="—" style="width:100px"></td>`:`<td class="c">${(rv===null||rv===undefined||rv==="")?"—":Number(rv).toLocaleString("en-US")}</td>`;
+      return `<tr>${name}${batch}${lotc}${qty}${ret}<td class="c"><b>${bg===null?"—":bg.toLocaleString("en-US")+" 袋"}</b></td>${start}
       ${PHASES.map(ph=>`<td class="date">${pl.length?show(pl.pe[PLAST[ph.n-1]]):"—"}</td>`).join("")}
       <td class="c">${pl.length?S.prod[p].rows.filter(r=>r.st==="完成").length+" / "+S.prod[p].rows.length:"—"}</td>
       <td class="c"><span class="badge st-${s}">${s}</span></td></tr>`}).join("")}
@@ -601,6 +603,7 @@ document.addEventListener("change",e=>{
   else if(d.lot!==undefined){S.prod[d.lot].lot=t.value.trim()}
   else if(d.batch){S.prod[d.batch].batch=t.value}
   else if(d.qty){S.prod[d.qty].qty=t.value===""?null:Math.max(0,+t.value)}
+  else if(d.ret){S.prod[d.ret].ret=t.value===""?"":Math.max(0,Math.round(+t.value)||0)}
   else if(d.pstart){const P=S.prod[d.pstart];P.start=t.value;if(t.value)P.rows.forEach(r=>{if(!r.st)r.st="未開始"})}
   else if(d.p){const r=S.prod[d.p].rows[+d.i];
     const sk=ROWDEF(d.p)[+d.i].k;
