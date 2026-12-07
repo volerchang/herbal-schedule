@@ -269,6 +269,9 @@ try{S=JSON.parse(localStorage.getItem(KEY))||initial()}catch(e){S=initial()}
     if(P.rows.length===defs.length-1){const at=defs.length-2;P.rows.splice(at,0,{days:"",unit:"",as:"",ae:"",st:P.start?"未開始":"",note:""});}});
 }catch(e){}})();
 const PATCHES=[
+  {id:"2026-12-07-new2-prep",fn:S=>{["紫薑暖冬","蘇耆和敏"].forEach(p=>{const P=S.prod[p];if(!P||!P.rows[0])return;const r=P.rows[0];if(!r.as)r.as="2026-11-27";if(!r.ae)r.ae="2026-12-01";r.st="完成";});}},
+  {id:"2026-12-07-new2-start",fn:S=>{["紫薑暖冬","蘇耆和敏"].forEach(p=>{const P=S.prod[p];if(!P)return;if(!P.start){P.start="2026-11-30";P.rows.forEach(r=>{if(!r.st)r.st="未開始";});}});}},
+  {id:"2026-12-07-hf-pack-order",fn:S=>{const H=S.prod["荷風拂透"];if(!H||H.rows.length!==14)return;const a=H.rows[12],b=H.rows[13];if(a.ae==="2026-12-04"&&b.ae==="2026-11-26"){H.rows[12]=b;H.rows[13]=a;}}},
   {id:"2026-12-07-hf-pack8",fn:S=>{const H=S.prod["荷風拂透"];if(!H||H.rows.length!==14)return;const r=H.rows[13];if(!r.as)r.as="2026-11-26";if(!r.ae)r.ae="2026-11-26";if(r.bags===undefined||r.bags==="")r.bags=25;r.unit=r.unit||"中藥局";r.st="完成";}},
   {id:"2026-12-05-zz1-ret9983",fn:S=>{const Z=S.prod["酸棗眠雲"];if(!Z)return;if(Z.ret===10156||Z.ret===""||Z.ret==null)Z.ret=9983;const i=ROWDEF("酸棗眠雲").findIndex(rd=>rd.k===3);const r=Z.rows[i];if(r&&!r.note)r.note="廠商數量10156，實際數9983";}},
   {id:"2026-12-05-ret-from-cost",fn:S=>{[["酸棗眠雲",9983],["酸棗眠雲 第2批",10046],["寬心順氣",9998],["荷風拂透",8000],["清神元氣",2018]].forEach(([p,v])=>{const P=S.prod[p];if(P&&(P.ret===undefined||P.ret===null||P.ret===""))P.ret=v;});}},
@@ -395,6 +398,7 @@ const PATCHES=[
     const m=String(r.note||"").match(/(\d[\d,]*)\s*袋/);if(!m)return;r.bags=+m[1].replace(/,/g,"");r.note=r.note.replace(m[0],"").trim().replace(/^[（(]\s*|\s*[）)]$/g,"").trim();});});}},
 ];
 (function applyPatches(){try{S.patches=S.patches||[];PATCHES.forEach(x=>{if(!S.patches.includes(x.id)){x.fn(S);S.patches.push(x.id);}});}catch(e){}})();
+(function hfPackOrder(){try{const H=S.prod["荷風拂透"];if(!H)return;const ix=ROWDEF("荷風拂透").map((rd,i)=>rd.k===PACK?i:-1).filter(i=>i>=0&&H.rows[i]);const rs=ix.map(i=>H.rows[i]);const key=r=>r.as||r.ae||"9999";const sorted=rs.map((r,j)=>[r,j]).sort((x,y)=>key(x[0]).localeCompare(key(y[0]))||x[1]-y[1]).map(x=>x[0]);if(sorted.some((r,j)=>r!==rs[j])){ix.forEach((i,j)=>H.rows[i]=sorted[j]);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}catch(e){}})();  // 荷風包裝列依日期排序
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 const pd=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
