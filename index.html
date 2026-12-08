@@ -192,7 +192,7 @@ const PHASES=[
  {n:4,t:"茶包製作完成",ic:"bag"},{n:5,t:"貼紙印刷完成",ic:"tag"},{n:6,t:"包裝完成",ic:"box"}];
 const PLAST=[1,2,3,4,5,6].map(n=>TASKS.reduce((a,t,i)=>t.p===n?i:a,-1));
 const PACK=5;  // TASKS 索引：6 茶包包裝
-const SPLIT={"紫薑暖冬":{1:["吉翔","宏翔"]},"蘇耆和敏":{1:["吉翔","宏翔"]},"寬心順氣 第2批":{1:["吉翔","宏翔"]},"荷風拂透 第2批":{1:["吉翔","宏翔"]},"寬心順氣":{1:["吉翔","宏翔"],4:[{unit:"健豪",tag:"第一次"},{unit:"健豪",tag:"第二次"}],5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"},{unit:"中藥局",tag:"第四次"},{unit:"中藥局",tag:"第五次"}]},"荷風拂透":{1:["吉翔","宏翔"],5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"},{unit:"中藥局",tag:"第四次"},{unit:"中藥局",tag:"第五次"},{unit:"中藥局",tag:"第六次"},{unit:"中藥局",tag:"第七次"},{unit:"中藥局",tag:"第八次"},{unit:"中藥局",tag:"第九次"}]},"耆參元氣":{1:["吉翔","宏翔"],5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"}]},"耆參元氣 第2批":{1:["吉翔","宏翔"]},"清神元氣 第2批":{1:["吉翔","宏翔"]},"茯棗日安":{1:["吉翔","宏翔"]},"酸棗眠雲 第2批":{1:["吉翔","中藥局"]},"酸棗眠雲":{5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"},{unit:"中藥局",tag:"第四次"}]}};
+const SPLIT={"紫薑暖冬":{1:["吉翔","宏翔"]},"蘇耆和敏":{1:["吉翔","宏翔"]},"寬心順氣 第2批":{1:["吉翔","宏翔"]},"荷風拂透 第2批":{1:["吉翔","宏翔"]},"寬心順氣":{1:["吉翔","宏翔"],4:[{unit:"健豪",tag:"第一次"},{unit:"健豪",tag:"第二次"}],5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"},{unit:"中藥局",tag:"第四次"},{unit:"中藥局",tag:"第五次"},{unit:"中藥局",tag:"第六次"}]},"荷風拂透":{1:["吉翔","宏翔"],5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"},{unit:"中藥局",tag:"第四次"},{unit:"中藥局",tag:"第五次"},{unit:"中藥局",tag:"第六次"},{unit:"中藥局",tag:"第七次"},{unit:"中藥局",tag:"第八次"},{unit:"中藥局",tag:"第九次"},{unit:"中藥局",tag:"第十次"}]},"耆參元氣":{1:["吉翔","宏翔"],5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"}]},"耆參元氣 第2批":{1:["吉翔","宏翔"]},"清神元氣 第2批":{1:["吉翔","宏翔"]},"茯棗日安":{1:["吉翔","宏翔"]},"酸棗眠雲 第2批":{1:["吉翔","中藥局"]},"酸棗眠雲":{5:[{unit:"中藥局",tag:"第一次"},{unit:"中藥局",tag:"第二次"},{unit:"中藥局",tag:"第三次"},{unit:"中藥局",tag:"第四次"}]}};
 const ITEMOVR={"清神元氣":{3:"裸包製作"}};
 const SKIP={"酸棗眠雲 第2批":[4]};  // 該批不需執行的作業（第2批貼紙沿用第1批）
 const ROWDEF=p=>{const out=[];TASKS.forEach((t,k)=>{if((SKIP[p]||[]).includes(k))return;const vs=(SPLIT[p]||SPLIT[BASE(p)]||{})[k];
@@ -260,20 +260,24 @@ try{S=JSON.parse(localStorage.getItem(KEY))||initial()}catch(e){S=initial()}
   if(S.std&&S.std.length===TASKS.length-1){S.std=[...S.std.slice(0,4),3,S.std[4]];}
   if(S.prod&&S.prod["蘇薑暖冬"]){S.prod["紫薑暖冬"]=S.prod["蘇薑暖冬"];delete S.prod["蘇薑暖冬"];save();}  // 產品改名
   {const nr=u=>({days:"",unit:u,as:"",ae:"",st:"未開始",note:""});
-   const H=S.prod["荷風拂透"];if(H&&H.rows&&H.rows.length===8)H.rows.push(nr("中藥局"),nr("中藥局"));if(H&&H.rows&&H.rows.length===10)H.rows.push(nr("中藥局"));if(H&&H.rows&&H.rows.length===11)H.rows.push(nr("中藥局"));if(H&&H.rows&&H.rows.length===12)H.rows.push(nr("中藥局"));if(H&&H.rows&&H.rows.length===13)H.rows.push(nr("中藥局"));if(H&&H.rows&&H.rows.length===14)H.rows.push(nr("中藥局"));
+   const H=S.prod["荷風拂透"];if(H&&H.rows&&H.rows.length===8)H.rows.push(nr("中藥局"),nr("中藥局"));if(H&&H.rows&&H.rows.length===10)H.rows.push(nr("中藥局"));if(H&&H.rows&&H.rows.length===11)H.rows.push(nr("中藥局"));if(H&&H.rows&&H.rows.length===12)H.rows.push(nr("中藥局"));if(H&&H.rows&&H.rows.length===13)H.rows.push(nr("中藥局"));if(H&&H.rows&&H.rows.length===14)H.rows.push(nr("中藥局"));if(H&&H.rows&&H.rows.length===15)H.rows.push(nr("中藥局"));
    const K=S.prod["寬心順氣"];if(K&&K.rows&&K.rows.length===9)K.rows.push(nr("中藥局"),nr("中藥局"));
    const Z=S.prod["酸棗眠雲"];if(Z&&Z.rows&&Z.rows.length===6)Z.rows.push(nr("中藥局"));if(Z&&Z.rows&&Z.rows.length===7)Z.rows.push(nr("中藥局"));if(Z&&Z.rows&&Z.rows.length===8)Z.rows.push(nr("中藥局"));
    ["紫薑暖冬","蘇耆和敏"].forEach(p=>{const P=S.prod[p];if(P&&P.rows&&P.rows.length===6){P.rows[1].unit="吉翔";P.rows.splice(2,0,{days:"",unit:"宏翔",as:"",ae:"",st:P.start?"未開始":"",note:""});}});
    const Q1=S.prod["耆參元氣"];if(Q1&&Q1.rows&&Q1.rows.length===7)Q1.rows.push(nr("中藥局"));if(Q1&&Q1.rows&&Q1.rows.length===8)Q1.rows.push(nr("中藥局"));
-   S.mig=S.mig||{};if(K&&K.rows&&K.rows.length===11&&!S.mig.k522){K.rows.splice(8,1);}S.mig.k522=1;if(K&&K.rows&&K.rows.length===10)K.rows.push(nr("中藥局"));if(K&&K.rows&&K.rows.length===11)K.rows.push(nr("中藥局"));}  // 刪除寬心 5-2-2（11/18）
+   S.mig=S.mig||{};if(K&&K.rows&&K.rows.length===11&&!S.mig.k522){K.rows.splice(8,1);}S.mig.k522=1;if(K&&K.rows&&K.rows.length===10)K.rows.push(nr("中藥局"));if(K&&K.rows&&K.rows.length===11)K.rows.push(nr("中藥局"));if(K&&K.rows&&K.rows.length===12)K.rows.push(nr("中藥局"));}  // 刪除寬心 5-2-2（11/18）
   PRODUCTS.forEach(p=>{const P=S.prod[p],defs=ROWDEF(p);if(!P||!P.rows)return;
     if(P.rows.length===defs.length-1){const at=defs.length-2;P.rows.splice(at,0,{days:"",unit:"",as:"",ae:"",st:P.start?"未開始":"",note:""});}});
 }catch(e){}})();
 const PATCHES=[
+  {id:"2026-12-08-hf10-kx6",fn:S=>{const f=(p,n,i,d,b)=>{const P=S.prod[p];if(!P||P.rows.length!==n)return;const r=P.rows[i];if(!r.as)r.as=d;if(!r.ae)r.ae=d;if(r.bags===undefined||r.bags==="")r.bags=b;r.unit=r.unit||"中藥局";r.st="完成";};f("荷風拂透",16,15,"2026-12-08",62);f("寬心順氣",13,12,"2026-12-08",100);}},
+  {id:"2026-12-07-fz-mix-1204",fn:S=>{const P=S.prod["茯棗日安"];if(!P||!P.rows[3])return;const r=P.rows[3];r.as="2026-12-04";r.ae="2026-12-04";r.st="完成";}},
+  {id:"2026-12-07-hf2-jx-ongoing",fn:S=>{const P=S.prod["荷風拂透 第2批"];if(!P||!P.rows[1])return;const r=P.rows[1];if(!r.ae)r.st="進行中";}},
+  {id:"2026-12-07-fz-tea-start",fn:S=>{const P=S.prod["茯棗日安"];if(!P||!P.rows[4])return;const r=P.rows[4];if(!r.as)r.as="2026-12-04";if(!r.ae)r.st="進行中";}},
   {id:"2026-12-07-qs2-fz-sticker-done",fn:S=>{["耆參元氣 第2批","茯棗日安"].forEach(p=>{const P=S.prod[p];if(!P)return;const i=ROWDEF(p).findIndex(rd=>rd.k===4);const r=P.rows[i];if(!r)return;if(!r.ae)r.ae="2026-12-07";r.st="完成";});}},
   {id:"2026-12-07-hf2-sticker-done",fn:S=>{const P=S.prod["荷風拂透 第2批"];if(!P||!P.rows[5])return;const r=P.rows[5];if(!r.ae)r.ae="2026-12-07";r.st="完成";}},
   {id:"2026-12-07-kx2-sticker-done",fn:S=>{const P=S.prod["寬心順氣 第2批"];if(!P||!P.rows[5])return;const r=P.rows[5];if(!r.ae)r.ae="2026-12-07";r.st="完成";}},
-  {id:"2026-12-07-hf-pack9",fn:S=>{const H=S.prod["荷風拂透"];if(!H||H.rows.length!==15)return;const r=H.rows[14];if(!r.as)r.as="2026-12-07";if(!r.ae)r.ae="2026-12-07";if(r.bags===undefined||r.bags==="")r.bags=150;r.unit=r.unit||"中藥局";r.st="完成";}},
+  {id:"2026-12-07-hf-pack9",fn:S=>{const H=S.prod["荷風拂透"];if(!H||H.rows.length<15)return;const r=H.rows[14];if(!r.as)r.as="2026-12-07";if(!r.ae)r.ae="2026-12-07";if(r.bags===undefined||r.bags==="")r.bags=150;r.unit=r.unit||"中藥局";r.st="完成";}},
   {id:"2026-12-07-qishen-pack-1130",fn:S=>{const J=S.prod["耆參元氣"];if(!J||J.rows.length!==9)return;const r=J.rows[8];if(!r.as)r.as="2026-11-30";if(!r.ae)r.ae="2026-11-30";if(r.bags===undefined||r.bags==="")r.bags=50;r.unit=r.unit||"中藥局";r.st="完成";}},
   {id:"2026-12-07-new2-prep",fn:S=>{["紫薑暖冬","蘇耆和敏"].forEach(p=>{const P=S.prod[p];if(!P||!P.rows[0])return;const r=P.rows[0];if(!r.as)r.as="2026-11-27";if(!r.ae)r.ae="2026-12-01";r.st="完成";});}},
   {id:"2026-12-07-new2-start",fn:S=>{["紫薑暖冬","蘇耆和敏"].forEach(p=>{const P=S.prod[p];if(!P)return;if(!P.start){P.start="2026-11-30";P.rows.forEach(r=>{if(!r.st)r.st="未開始";});}});}},
@@ -294,7 +298,7 @@ const PATCHES=[
   {id:"2026-12-04-kraft4-2nd",fn:S=>{S.supplies=S.supplies||[];if(!S.supplies.some(x=>x.it==="四兩開窗牛皮袋"&&x.d==="2026-12-07"))S.supplies.push({d:"2026-12-07",it:"四兩開窗牛皮袋",q:700,unit:"個",note:"第二批購入，廠商：源品"});}},
   {id:"2026-12-04-qs2-sticker-note",fn:S=>{const P=S.prod["耆參元氣 第2批"];if(!P||!P.rows[5])return;if(!P.rows[5].note)P.rows[5].note="1000張";}},
   {id:"2026-12-04-suqi-qty5000",fn:S=>{}},
-  {id:"2026-12-03-kx-pack5",fn:S=>{const K=S.prod["寬心順氣"];if(!K||K.rows.length!==12)return;const r=K.rows[11];if(!r.as)r.as="2026-12-03";if(!r.ae)r.ae="2026-12-03";if(r.bags===undefined||r.bags==="")r.bags=175;r.unit=r.unit||"中藥局";r.st="完成";}},
+  {id:"2026-12-03-kx-pack5",fn:S=>{const K=S.prod["寬心順氣"];if(!K||K.rows.length<12)return;const r=K.rows[11];if(!r.as)r.as="2026-12-03";if(!r.ae)r.ae="2026-12-03";if(r.bags===undefined||r.bags==="")r.bags=175;r.unit=r.unit||"中藥局";r.st="完成";}},
   {id:"2026-12-03-grind-updates",fn:S=>{const g=(p,i)=>S.prod[p]&&S.prod[p].rows[i];
     let r=g("寬心順氣 第2批",1);if(r&&!r.ae)r.st="進行中";
     r=g("耆參元氣 第2批",1);if(r){if(!r.ae)r.ae="2026-12-03";r.st="完成";}
