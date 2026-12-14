@@ -270,6 +270,9 @@ try{S=JSON.parse(localStorage.getItem(KEY))||initial()}catch(e){S=initial()}
     if(P.rows.length===defs.length-1){const at=defs.length-2;P.rows.splice(at,0,{days:"",unit:"",as:"",ae:"",st:P.start?"未開始":"",note:""});}});
 }catch(e){}})();
 const PATCHES=[
+  {id:"2026-12-14-qs2-tea-done",fn:S=>{const Q=S.prod["清神元氣 第2批"];if(!Q||!Q.rows[4])return;const r=Q.rows[4];if(!r.ae)r.ae="2026-12-10";r.st="完成";}},
+  {id:"2026-12-11-qs2-ret",fn:S=>{const P=S.prod["清神元氣 第2批"];if(P&&(P.ret===undefined||P.ret===null||P.ret===""))P.ret=6964;}},
+  {id:"2026-12-11-qs2-pack-qs1-done",fn:S=>{const Q=S.prod["清神元氣 第2批"];if(Q&&Q.rows[6]){const r=Q.rows[6];if(!r.as)r.as="2026-12-10";if(!r.ae)r.ae="2026-12-10";if(r.bags===undefined||r.bags==="")r.bags=100;r.st="完成";}const G=S.prod["清神元氣"];if(G){G.packDone=true;const r=G.rows[5];if(r&&!(r.note||"").includes("全數包裝完畢"))r.note=r.note?r.note+"；第一批全數包裝完畢":"第一批全數包裝完畢";}}},
   {id:"2026-12-11-hf1-packdone",fn:S=>{const H=S.prod["荷風拂透"];if(!H)return;H.packDone=true;}},
   {id:"2026-12-11-qs1-ret",fn:S=>{const P=S.prod["耆參元氣"];if(P&&(P.ret===undefined||P.ret===null||P.ret===""))P.ret=9963;}},
   {id:"2026-12-10-zz1-packdone",fn:S=>{const Z=S.prod["酸棗眠雲"];if(!Z)return;Z.packDone=true;const ix=ROWDEF("酸棗眠雲").map((rd,i)=>rd.k===PACK?i:-1).filter(i=>i>=0);const r=Z.rows[ix[ix.length-1]];if(r&&!r.note)r.note="減糖版；第一批全數包裝完畢";else if(r&&!r.note.includes("全數包裝完畢"))r.note+="；第一批全數包裝完畢";}},
