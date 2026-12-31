@@ -280,6 +280,7 @@ try{S=JSON.parse(localStorage.getItem(KEY))||initial()}catch(e){S=initial()}
     if(P.rows.length===defs.length-1){const at=defs.length-2;P.rows.splice(at,0,{days:"",unit:"",as:"",ae:"",st:P.start?"未開始":"",note:""});}});
 }catch(e){}})();
 const PATCHES=[
+  {id:"2026-12-31-fz-qty",fn:S=>{const P=S.prod["茯棗日安"];if(P&&(P.qty===undefined||P.qty===null||P.qty===""))P.qty=10000;}},
   {id:"2026-12-30-hf1-pack11",fn:S=>{const P=S.prod["荷風拂透"];if(!P||P.rows.length<17)return;const r=P.rows[16];if(!r.as)r.as="2026-12-25";if(!r.ae)r.ae="2026-12-25";if(r.bags===undefined||r.bags===""||r.bags===null)r.bags=6;r.unit=r.unit||"中藥局";r.st="完成";}},
   {id:"2026-12-30-kx2-pack1",fn:S=>{const P=S.prod["寬心順氣 第2批"];if(!P||!P.rows[6])return;const r=P.rows[6];if(!r.as)r.as="2026-12-29";if(!r.ae)r.ae="2026-12-29";if(r.bags===undefined||r.bags===""||r.bags===null)r.bags=100;r.unit=r.unit||"中藥局";r.st="完成";}},
   {id:"2026-12-30-zz2-pack234",fn:S=>{const Z=S.prod["酸棗眠雲 第2批"];if(!Z||Z.rows.length<9)return;[[6,"2026-12-09",100],[7,"2026-12-10",100],[8,"2026-12-25",100]].forEach(([i,d,b])=>{const r=Z.rows[i];if(!r.as)r.as=d;if(!r.ae)r.ae=d;if(r.bags===undefined||r.bags==="")r.bags=b;r.unit=r.unit||"中藥局";r.st="完成";});}},
